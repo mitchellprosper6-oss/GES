@@ -56,6 +56,7 @@
     try { const s = new URLSearchParams(location.search).get('service'); if (s && sel.querySelector(`option[value="${CSS.escape(s)}"]`)) sel.value = s; } catch (e) {}
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (document.getElementById('f-hp').value) return; // spam trap: real visitors never fill this
       const v = id => document.getElementById(id).value.trim();
       const need = ['f-name', 'f-email', 'f-msg'];
       let bad = false;

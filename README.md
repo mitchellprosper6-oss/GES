@@ -35,10 +35,30 @@ As built, the form opens the visitor's email app with the enquiry filled in, add
 
 ## SEO built in
 
-- Page titles and descriptions target "boundary survey" and "topographic survey" with Pontypridd, Cardiff and South Wales.
+- Page titles and descriptions target "boundary survey" and "topographic survey" across England (and Wales).
 - Structured data (schema.org) for the business, each landing service, FAQs and breadcrumbs, so Google can show rich results.
 - `sitemap.xml` and `robots.txt`. After going live, submit `https://geoenvsol.co.uk/sitemap.xml` in Google Search Console.
 - Canonical URLs point to `https://geoenvsol.co.uk/...`. If your old site used different page addresses, set up redirects from the old addresses to the new ones when you switch.
 - Next steps that help most: claim or update your Google Business Profile with the same name, address and phone; add real photos with good alt text; add a share image (`og:image`, see the comment in each page head).
 
-Check the areas served (Pontypridd, Rhondda Cynon Taf, Cardiff, South Wales) and the boundary survey wording, which is new, and adjust to match the work you actually do.
+Check the areas served (England and Wales) and the boundary survey wording, which is new, and adjust to match the work you actually do.
+
+## Security
+
+The site is static: no database, no login, no server code and no third-party scripts, so there is very little to attack. What is built in:
+
+- **No secrets in the site.** There are no API keys, passwords or tokens anywhere in the code. Keep it that way: if you ever need a key (for example a paid form or map service), put it in a serverless function or the service's own dashboard, never in these files.
+- **Visitor input is treated as plain text.** The contact form never writes what people type into the page; it only URL-encodes it into an email. The library search only reads text. Inputs have length limits and a hidden spam trap.
+- **Strict Content Security Policy.** Every page carries a CSP that only allows the site's own script and styles plus Google Fonts. No inline JavaScript or inline styles are used, so injected code cannot run.
+- **Security headers for your host**, ready to go: `_headers` (Netlify, Cloudflare Pages), `vercel.json` (Vercel) and `.htaccess` (Apache / cPanel hosting). They add HTTPS-only (HSTS), clickjacking protection, no MIME sniffing, a strict referrer policy and a permissions policy. GitHub Pages cannot set headers; the CSP in each page still applies there, and you should tick "Enforce HTTPS" in the repo's Pages settings.
+- **`.well-known/security.txt`** tells anyone who finds a problem how to report it. Update the Expires date each year.
+
+### Your checklist (the parts only you can do)
+
+1. **GitHub:** turn on two-factor authentication (Settings, Password and authentication), ideally with an authenticator app or passkey, not SMS. Keep the repo private. Add branch protection on `main` so changes go through a pull request.
+2. **Domain registrar** (where geoenvsol.co.uk is registered): turn on two-factor authentication and registrar lock / transfer lock. Use a unique password.
+3. **Hosting account:** turn on two-factor authentication. Make sure HTTPS is on and set to redirect.
+4. **Email for the domain:** ask your email provider to set up SPF, DKIM and DMARC records, so nobody can send emails pretending to be contact@geoenvsol.co.uk.
+5. **Passwords:** use a password manager and a different password for each of these accounts.
+6. **Updates:** this site has no packages or plugins to update. If you later add any, turn on Dependabot alerts in the GitHub repo.
+7. **After going live:** test your headers at securityheaders.com and your HTTPS at ssllabs.com.

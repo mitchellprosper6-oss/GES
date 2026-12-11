@@ -1,0 +1,4 @@
+Contact: mailto:contact@geoenvsol.co.uk
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en
+Canonical: https://geoenvsol.co.uk/.well-known/security.txt
