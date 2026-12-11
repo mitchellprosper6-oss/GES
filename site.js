@@ -10,24 +10,6 @@
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
 
-  // Hero: drone flies the survey grid, the flown line lights up behind it
-  const route = document.getElementById('routeLit'), drone = document.getElementById('drone');
-  if (route && drone) {
-    const len = route.getTotalLength();
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const place = t => {
-      const p = route.getPointAtLength(t * len);
-      drone.setAttribute('transform', `translate(${p.x} ${p.y})`);
-      route.style.strokeDasharray = `${t * len} ${len}`;
-    };
-    if (still) place(0.62);
-    else {
-      const dur = 26000; let start = null;
-      const tick = ts => { if (start === null) start = ts; place(((ts - start) % dur) / dur); requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }
-  }
-
   // Library filter and search
   const lib = document.getElementById('lib');
   if (lib) {

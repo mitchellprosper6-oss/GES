@@ -10,7 +10,8 @@ New website for Geospatial Environmental Solutions (GES). Plain HTML, CSS and a 
 | `boundary-surveys.html` | Boundary surveys (main SEO landing page) |
 | `topographic-surveys.html` | Topographic surveys (second SEO landing page) |
 | `services.html` | All services |
-| `about.html` | About, mission and team |
+| `about.html` | About: who we are, mission, team, why choose us, partners |
+| `gallery.html` | Gallery of project photos |
 | `library.html` | Library of reports, research, outputs, photos, videos, guides |
 | `contact.html` | Get in touch: form and contact details |
 
@@ -18,12 +19,13 @@ Shared files: `styles.css`, `site.js`, `sitemap.xml`, `robots.txt`.
 
 ## Adding your photos
 
-Every photo space is a dashed box in the HTML marked with an `IMAGE PLACEHOLDER` comment. To swap one:
+Every photo space is a grey box with a label saying what picture should go there, and an HTML comment marked `PHOTO` just above it. To swap one:
 
-1. Put your picture in the `images/` folder, for example `images/drone-flight.jpg` (JPEG or WebP, ideally under 300 KB).
-2. Replace the whole `<figure class="ph" ...>...</figure>` block with the line from the comment above it, e.g.
-   `<img class="photo" src="images/drone-flight.jpg" alt="Drone surveying a coal tip in South Wales" style="aspect-ratio:4/3">`
-3. Write a short, descriptive `alt` text that includes words people search for (for example "boundary survey", "Pontypridd"). It helps Google.
+1. Put your picture in the `images/` folder, for example `images/boundary-survey.jpg` (JPEG or WebP, ideally under 300 KB; wide hero photos about 2400 px across).
+2. Replace the whole `<figure class="ph ...">...</figure>` block with the `<img ...>` line from the comment, changing the file name, e.g.
+   `<img class="photo r4-3" src="images/boundary-survey.jpg" alt="Boundary survey of a farm in Kent">`
+   Keep the classes from the comment (such as `fill` on the hero, banners and tall tiles) so the photo fills its space.
+3. Write a short, descriptive `alt` text with words people search for (for example "boundary survey", the town). It helps Google.
 
 ## Library items
 
