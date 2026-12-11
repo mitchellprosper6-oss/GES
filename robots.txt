@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geoenvsol.co.uk/sitemap.xml
