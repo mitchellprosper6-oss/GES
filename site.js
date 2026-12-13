@@ -10,6 +10,27 @@
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
 
+  // Services page: show one group (commercial or research) at a time.
+  // Without JavaScript both groups simply show one after the other.
+  const groups = [...document.querySelectorAll('section.group')];
+  if (groups.length) {
+    const tabs = [...document.querySelectorAll('.tab')];
+    const pick = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      const grp = (target && target.closest('section.group')) || groups[0];
+      groups.forEach(g => { g.hidden = g !== grp; });
+      tabs.forEach(t => t.setAttribute('aria-current', String(t.dataset.group === grp.id)));
+      if (target && target !== grp) target.scrollIntoView();
+      else if (id) {
+        const head = document.querySelector('.phead'), bar = document.querySelector('.top');
+        window.scrollTo(0, Math.max(0, head.offsetTop + head.offsetHeight - bar.offsetHeight));
+      }
+    };
+    window.addEventListener('hashchange', pick);
+    pick();
+  }
+
   // Library filter and search
   const lib = document.getElementById('lib');
   if (lib) {

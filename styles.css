@@ -157,12 +157,22 @@ p{margin:0 0 1em;max-width:68ch}
 .qual b{font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--teal);margin-right:6px}
 
 /* services page */
-.jump{position:sticky;top:79px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);overflow-x:auto}
-.jumprow{display:flex;gap:4px;white-space:nowrap}
-.jumprow a{flex:none;padding:14px 10px;color:var(--mute);text-decoration:none;font-size:15px}
-.jumprow a:hover{color:var(--ink)}
+.tabs{position:sticky;top:79px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabrow{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.tab{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-current=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.group{scroll-margin-top:150px}
+.group+.group{border-top:1px solid var(--line)}
+.ghead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:clamp(40px,6vw,72px)}
+@media(max-width:860px){.ghead{grid-template-columns:minmax(0,1fr)}}
+.gindex{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.gindex a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.gindex a:hover{color:var(--teal)}
+.svch{font-size:clamp(24px,2.6vw,32px);font-weight:500}
+.gextra{margin-top:clamp(48px,7vw,80px)}
 .svcs{display:grid;gap:clamp(56px,8vw,100px)}
-.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;scroll-margin-top:150px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;scroll-margin-top:160px}
 .svc.flip>div{order:2}
 @media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc.flip>div{order:0}}
 .alsogrid{list-style:none;padding:0;margin:20px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
