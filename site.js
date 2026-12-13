@@ -51,6 +51,72 @@
     q.addEventListener('input', apply);
   }
 
+  // Research papers search
+  const pq = document.getElementById('paperq');
+  if (pq) pq.addEventListener('input', () => {
+    const term = pq.value.trim().toLowerCase(); let shown = 0;
+    for (const li of document.querySelectorAll('#papers .paper')) {
+      const ok = !term || li.textContent.toLowerCase().includes(term);
+      li.hidden = !ok; if (ok) shown++;
+    }
+    document.getElementById('paperEmpty').hidden = shown > 0;
+  });
+
+  // "Know what type of service you will need?" quiz
+  const quiz = document.getElementById('quizform');
+  if (quiz) {
+    const INFO = {
+      'boundary-surveys': ['Boundary survey', 'An accurate, measured plan of the walls, fences, hedges and features that mark your boundary. Ideal for buying or selling, Land Registry, neighbour queries and new fences or extensions.', 'boundary-surveys.html'],
+      'topographic': ['Topographic survey', 'A 2D and 3D plan of the levels, shape and features of your site. Ideal for planning applications, architects, landscaping and drainage.', 'topographic-surveys.html'],
+      'construction': ['Construction and structural monitoring', 'Repeat surveys that track progress and movement of buildings, structures and sites over time.', 'services.html#construction'],
+      'coal-tips': ['Coal tip survey', 'Measurement of ground movement, deformation and water regimes on coal tips.', 'services.html#coal-tips'],
+      'pipelines': ['Roof, pipeline and equipment inspection', 'High-resolution and thermal drone imagery for inspection, without working at height.', 'services.html#pipelines'],
+      'flood-coastal': ['Flood and coastal erosion survey', 'Beach modelling, flood risk maps and water flow analysis to plan protection.', 'services.html#flood-coastal'],
+      'cliffs': ['Cliff monitoring', 'Measurement of cliff deformation and erosion, with risk assessment.', 'services.html#cliffs'],
+      'farmland': ['Farmland monitoring', 'Field-scale imagery for crop health, yield, drought and weeds.', 'services.html#farmland'],
+      'invasive-species': ['Invasive plant species survey', 'Large-area surveys to find invasive plants early and target control.', 'services.html#invasive-species'],
+      'research': ['Research survey', 'Research-driven drone mapping, close-range photogrammetry and change detection for your project.', 'services.html#research']
+    };
+    const ORDER = Object.keys(INFO); // ties go to the more common survey (boundary first)
+    document.documentElement.classList.add('js');
+    const steps = [...quiz.querySelectorAll('.qstep')];
+    const back = document.getElementById('qback'), next = document.getElementById('qnext'), submit = document.getElementById('qsubmit');
+    const prog = document.getElementById('qprog'), err = document.getElementById('qerr'), res = document.getElementById('qresult');
+    let i = 0;
+    const show = () => {
+      steps.forEach((s, n) => s.classList.toggle('on', n === i));
+      back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
+      prog.textContent = `Question ${i + 1} of ${steps.length}`; err.hidden = true;
+    };
+    const answered = () => !!steps[i].querySelector('input:checked');
+    next.addEventListener('click', () => { if (!answered()) { err.hidden = false; return; } i++; show(); steps[i].querySelector('input').focus(); });
+    back.addEventListener('click', () => { i--; show(); });
+    quiz.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!answered()) { err.hidden = false; return; }
+      if (i < steps.length - 1) { next.click(); return; }
+      const score = {};
+      for (const inp of quiz.querySelectorAll('input:checked'))
+        for (const part of inp.value.split(',')) { const [k, v] = part.split(':'); score[k] = (score[k] || 0) + Number(v); }
+      const ranked = ORDER.filter(k => score[k]).sort((a, b) => score[b] - score[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
+      const top = ranked[0] || 'boundary-surveys', second = ranked[1];
+      const [name, why, link] = INFO[top];
+      document.getElementById('rname').textContent = name;
+      document.getElementById('rwhy').textContent = why;
+      const also = document.getElementById('ralso');
+      if (second && score[second] >= 2) { also.textContent = `You may also need: ${INFO[second][0].toLowerCase()}. We can carry out both together.`; also.hidden = false; } else also.hidden = true;
+      document.getElementById('rcontact').href = `contact.html?service=${encodeURIComponent(top)}`;
+      document.getElementById('rlink').href = link;
+      document.getElementById('rlink').textContent = `More about ${name.toLowerCase()}`;
+      steps.forEach(s => s.classList.remove('on')); back.hidden = next.hidden = submit.hidden = true;
+      prog.textContent = 'Your result'; res.hidden = false; res.focus();
+    });
+    document.getElementById('qrestart').addEventListener('click', () => {
+      quiz.reset(); res.hidden = true; i = 0; show(); steps[0].querySelector('input').focus();
+    });
+    show();
+  }
+
   // Contact form: opens the visitor's email app with the enquiry filled in.
   // To receive enquiries without the email app, see README.md (Formspree option).
   const form = document.getElementById('cform');

@@ -9,10 +9,14 @@ New website for Geospatial Environmental Solutions (GES). Plain HTML, CSS and a 
 | `index.html` | Home |
 | `boundary-surveys.html` | Boundary surveys (main SEO landing page) |
 | `topographic-surveys.html` | Topographic surveys (second SEO landing page) |
-| `services.html` | All services |
+| `services.html` | All services, in Commercial and Research groups |
+| `research-papers.html` | Library of research papers |
+| `help.html` | Access helpful information: "Know what type of service you will need?" quiz, survey types and FAQs |
+| `projects.html` | Projects |
+| `blog.html` + `blog-*.html` | Blog and individual posts |
 | `about.html` | About: who we are, mission, team, why choose us, partners |
+| `testimonials.html` | Testimonials (spaces for real client reviews) |
 | `gallery.html` | Gallery of project photos |
-| `library.html` | Library of reports, research, outputs, photos, videos, guides |
 | `contact.html` | Get in touch: form and contact details |
 
 Shared files: `styles.css`, `site.js`, `sitemap.xml`, `robots.txt`.
@@ -27,9 +31,12 @@ Every photo space is a grey box with a label saying what picture should go there
    Keep the classes from the comment (such as `fill` on the hero, banners and tall tiles) so the photo fills its space.
 3. Write a short, descriptive `alt` text with words people search for (for example "boundary survey", the town). It helps Google.
 
-## Library items
+## Projects, research papers, testimonials and blog
 
-Each card in `library.html` is a slot. Change its title, description and category (`data-cat`: reports, research, outputs, photos, video, guides), replace the cover placeholder, and point the `Open` link at your PDF (put PDFs in a `files/` folder) or video URL.
+- **Projects** (`projects.html`): each card is a slot. Change its title, summary and category (`data-cat`: boundary, topographic, monitoring, video), replace the photo placeholder and point the link at a PDF (put PDFs in a `files/` folder) or video.
+- **Research papers** (`research-papers.html`): each row is one paper. Change the title, authors, journal and year, and link the PDF or journal page.
+- **Testimonials** (`testimonials.html`): replace each card's text with a real client's words, name or initials and town, with their permission.
+- **Blog**: copy a `blog-*.html` post page, change the words and photo, and add a card for it in `blog.html` and a line in `sitemap.xml`.
 
 ## Contact form
 

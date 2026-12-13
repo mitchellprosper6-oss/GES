@@ -255,3 +255,76 @@ dd{margin:0;overflow-wrap:anywhere}
 .foot .brand{margin-bottom:14px}
 .fl{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px;color:var(--mute)}
+
+/* grouped header menu (dropdowns open on hover or keyboard focus) */
+.dd{position:relative}
+.ddt{display:inline-flex;align-items:center;gap:6px}
+.chev{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ddm{display:none;position:absolute;left:0;top:100%;min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px #1b24201f;padding:8px;z-index:30}
+.dd:hover .ddm,.dd:focus-within .ddm{display:grid}
+#nav .ddm a{padding:10px 12px;border-radius:6px;white-space:nowrap}
+#nav .ddm a:hover{background:var(--tint);color:var(--ink)}
+@media(max-width:1100px){
+.dd{display:grid}
+.ddt .chev{display:none}
+.ddm{display:grid;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
+#nav .ddm a{padding:11px 4px;font-size:16px;border-radius:0;color:var(--mute)}}
+
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px}
+.tcard{margin:0;border:1px dashed #b9c4bf;border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.tcard blockquote{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.45;color:var(--mute);flex:1}
+.tcard figcaption{font-size:15px;color:var(--mute);display:grid}
+.tcard figcaption b{color:var(--ink)}
+
+/* blog */
+.meta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.meta .kind{margin-right:8px}
+a.plain{color:inherit;text-decoration:none}
+a.plain:hover{color:var(--teal)}
+.post h1{font-size:clamp(32px,4.4vw,48px)}
+.post .ph{margin:24px 0 32px}
+.prose{font-size:17.5px}
+.prose h2{font-size:28px;margin-top:1.4em}
+
+/* research papers */
+.search.wide input{width:100%}
+.search.wide{display:block;margin-bottom:6px}
+.papers{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.paper{padding:22px 0;border-bottom:1px solid var(--line)}
+.paper h3{margin-bottom:.25em}
+.paper p{margin:0;color:var(--mute)}
+.papers-cta{margin-top:40px;background:var(--tint);border-radius:10px;padding:26px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.papers-cta h3{margin-bottom:.2em}
+.papers-cta p{margin:0;color:var(--mute)}
+
+/* help page: quiz, survey types and FAQ */
+.two.alignstart{align-items:start}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);background:var(--card);display:grid;gap:18px}
+.qprog{margin:0;font-size:14px;font-weight:600;color:var(--teal)}
+.qstep{border:0;padding:0;margin:0;min-width:0}
+.qstep legend{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;line-height:1.3;margin-bottom:14px;padding:0}
+.js .qstep:not(.on){display:none}
+.qopts{display:grid;gap:8px}
+.qopt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:48px}
+.qopt:hover{border-color:var(--teal)}
+.qopt input{width:20px;height:20px;accent-color:var(--forest);flex:none;margin:0}
+.qopt:has(input:checked){border-color:var(--forest);background:var(--tint)}
+.qnav{display:flex;gap:12px;flex-wrap:wrap}
+.qresult{background:var(--tint);border-left:4px solid var(--forest);border-radius:8px;padding:22px}
+.qresult h3{font-size:26px;margin-bottom:.3em}
+.ralso{font-size:15.5px}
+.linkbtn{background:none;border:0;font:inherit;color:var(--link);cursor:pointer;min-height:44px}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px}
+.type{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-decoration:none;color:var(--ink)}
+.type:hover{border-color:var(--teal)}
+.type p{color:var(--mute);font-size:15.5px}
+.type .best{margin:0;color:var(--ink)}
+.faqs{display:grid;gap:12px;margin-top:20px}
+.faqbox{background:var(--tint);border-radius:6px}
+.faqbox summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+.faqbox summary::-webkit-details-marker{display:none}
+.faqbox summary .chev{width:16px;height:16px;color:var(--teal);flex:none}
+.faqbox[open] summary .chev{transform:rotate(180deg)}
+.faqbox>div{padding:0 24px 20px}
+.faqbox p{margin:0;color:var(--ink)}
