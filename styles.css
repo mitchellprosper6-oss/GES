@@ -328,3 +328,11 @@ a.plain:hover{color:var(--teal)}
 .faqbox[open] summary .chev{transform:rotate(180deg)}
 .faqbox>div{padding:0 24px 20px}
 .faqbox p{margin:0;color:var(--ink)}
+
+/* Google rating summary */
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:28px}
+.stars{color:#e3a008;font-size:30px;letter-spacing:2px;line-height:1}
+.stars.sm{font-size:18px}
+.rscore{margin:0;font-size:19px}
+.rating .note{margin:2px 0 0}
+.rating .btns{margin-left:auto}
