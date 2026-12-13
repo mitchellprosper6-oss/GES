@@ -336,3 +336,8 @@ a.plain:hover{color:var(--teal)}
 .rscore{margin:0;font-size:19px}
 .rating .note{margin:2px 0 0}
 .rating .btns{margin-left:auto}
+
+/* review cards: cut to four lines until "Read more" */
+.js .rv.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.rvbtn{align-self:flex-start;padding:0}
+.tcard .stars.sm{margin-top:-4px}

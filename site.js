@@ -117,6 +117,24 @@
     show();
   }
 
+  // Testimonials: shorten long reviews with a Read more button
+  const rvs = document.querySelectorAll('.rv');
+  if (rvs.length) {
+    document.documentElement.classList.add('js');
+    rvs.forEach(q => {
+      const btn = q.nextElementSibling;
+      q.classList.add('cut');
+      if (q.scrollHeight <= q.clientHeight + 2) { q.classList.remove('cut'); return; }
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        const open = q.classList.toggle('cut') === false;
+        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   // Contact form: opens the visitor's email app with the enquiry filled in.
   // To receive enquiries without the email app, see README.md (Formspree option).
   const form = document.getElementById('cform');
